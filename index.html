@@ -1,362 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vane Enterprise | Vane-Guard Sovereign Architecture</title>
-
-    <!-- Primary SEO & AdSense Meta -->
-    <meta name="description" content="Vane Enterprise builds deterministic AI architecture, enterprise governance frameworks, and public trust infrastructure designed to reduce hallucination risk and improve responsible AI implementation.">
-    <meta name="google-adsense-account" content="ca-pub-5005820095625003">
-    <meta name="google-site-verification" content="LNirJkqhFjYsV0FELp50jiNruBtvSER2VT8NWorRcCU" />
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://vane-enterprise.github.io/">
-
-    <!-- Open Graph / Social -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://vane-enterprise.github.io/">
-    <meta property="og:title" content="Vane Enterprise | Vane-Guard Sovereign Architecture">
-    <meta property="og:description" content="Deterministic Truth-AI Architecture with Immutable Output Guardrails. Secure, governed, and transparent AI systems for enterprise-scale operations.">
-    <meta property="og:image" content="https://vane-enterprise.github.io/favicon.ico">
-
-    <!-- Favicon (already in root) -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="/favicon.ico">
-
-    <!-- Google AdSense -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5005820095625003"
-            crossorigin="anonymous"></script>
-
-    <style>
-        :root {
-            --bg-color: #0d1117;
-            --text-color: #c9d1d9;
-            --accent-color: #58a6ff;
-            --card-bg: #161b22;
-            --border-color: #30363d;
-            --success-color: #238636;
-            --warning-color: #f2a900;
-            --muted-color: #8b949e;
-        }
-        * { box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-        }
-        a { color: var(--accent-color); }
-        header {
-            border-bottom: 1px solid var(--border-color);
-            padding: 3.5rem 1rem;
-            text-align: center;
-            background: linear-gradient(135deg, #161b22 0%, #0b0f14 50%, #0d1117 100%);
-        }
-        .hero-badge {
-            display: inline-block;
-            background-color: rgba(88, 166, 255, 0.1);
-            color: var(--accent-color);
-            padding: 0.35rem 0.85rem;
-            border-radius: 999px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            border: 1px solid rgba(88, 166, 255, 0.25);
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 2rem 1rem 4rem;
-        }
-        h1 {
-            color: #ffffff;
-            font-size: 3.2rem;
-            margin-bottom: 0.5rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
-        }
-        h2 {
-            color: #ffffff;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.75rem;
-            margin-top: 2.8rem;
-            font-size: 1.8rem;
-        }
-        h3 {
-            color: #ffffff;
-            margin-top: 0;
-            font-size: 1.2rem;
-        }
-        .tagline {
-            font-size: 1.35rem;
-            color: var(--muted-color);
-            margin-bottom: 2.5rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .btn-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-        .btn {
-            display: inline-block;
-            background-color: var(--success-color);
-            color: #ffffff;
-            padding: 0.95rem 2rem;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-        .btn.primary {
-            background: linear-gradient(135deg, var(--success-color) 0%, #2ea44f 100%);
-            box-shadow: 0 4px 12px rgba(35, 134, 54, 0.25);
-        }
-        .btn.primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(35, 134, 54, 0.4);
-        }
-        .btn.secondary {
-            background-color: transparent;
-            border: 1.5px solid var(--border-color);
-            color: var(--text-color);
-        }
-        .btn.secondary:hover {
-            background-color: rgba(88, 166, 255, 0.1);
-            border-color: var(--accent-color);
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-        }
-        .card:hover {
-            border-color: var(--accent-color);
-            box-shadow: 0 8px 24px rgba(88, 166, 255, 0.1);
-        }
-        .host-note {
-            border-left: 4px solid var(--warning-color);
-        }
-        .value-prop {
-            background: rgba(88, 166, 255, 0.05);
-            border: 1px solid rgba(88, 166, 255, 0.15);
-            border-radius: 10px;
-            padding: 2rem;
-            margin-top: 2rem;
-        }
-        ul {
-            margin: 0.75rem 0 0 1.25rem;
-            padding: 0;
-        }
-        li {
-            margin-bottom: 0.65rem;
-        }
-        .highlight {
-            color: var(--accent-color);
-            font-weight: 700;
-        }
-        .badges {
-            margin: 1.25rem 0 2rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.75rem;
-        }
-        .badge-img {
-            height: 28px;
-            display: inline-block;
-        }
-        footer {
-            text-align: center;
-            padding: 3rem 1rem;
-            margin-top: 3rem;
-            border-top: 1px solid var(--border-color);
-            color: var(--muted-color);
-            font-size: 0.95rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vane Enterprise develops governance-aware AI architecture, secure orchestration, and public technical resources for responsible systems.">
+  <meta name="google-adsense-account" content="ca-pub-5005820095625003">
+  <meta name="google-site-verification" content="LNirJkqhFjYsV0FELp50jiNruBtvSER2VT8NWorRcCU">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0d1117">
+  <link rel="canonical" href="https://vane-enterprise.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vane-enterprise.github.io/">
+  <meta property="og:title" content="Vane Enterprise | Vane-Guard">
+  <meta property="og:description" content="Secure, governed, and transparent AI systems for enterprise-scale operations.">
+  <meta property="og:image" content="https://vane-enterprise.github.io/favicon.ico">
+  <link rel="icon" href="./favicon.ico" type="image/x-icon">
+  <title>Vane Enterprise | Vane-Guard</title>
+  <link rel="stylesheet" href="./support.css">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5005820095625003" crossorigin="anonymous"></script>
 </head>
 <body>
-
-    <header>
-        <span class="hero-badge">Enterprise Trust Layer</span>
-        <h1>Vane-Guard Sovereign Orchestrator</h1>
-        <p class="tagline">Deterministic Truth-AI Architecture with Immutable Output Guardrails</p>
-        <p style="color: var(--muted-color); font-size: 1.05rem; margin-top: 0.5rem;">Build secure, governed, and transparent AI systems for enterprise-scale operations.</p>
-        <div class="badges">
-            <img class="badge-img" src="https://img.shields.io/badge/European_F%26T-Community_Member-1B4F72?style=flat-square&logo=europeanunion&logoColor=white" alt="European F&T Community Member" />
-            <img class="badge-img" src="https://img.shields.io/badge/F%26T-Excellence_Award-2E86AB?style=flat-square" alt="F&T Excellence Award" />
-            <img class="badge-img" src="https://img.shields.io/badge/IBM-Certified_Achievements-054ADA?style=flat-square&logo=ibm&logoColor=white" alt="IBM Certified Achievements" />
-            <img class="badge-img" src="https://img.shields.io/badge/IBM-Partner_Plus-0F62FE?style=flat-square&logo=ibm&logoColor=white" alt="IBM Partner Plus" />
-            <img class="badge-img" src="https://img.shields.io/badge/Microsoft_Learn-224_Badges_%7C_45_Trophies_%7C_Level_13-0078D4?style=flat-square&logo=microsoft&logoColor=white" alt="Microsoft Learn Profile" />
-            <img class="badge-img" src="https://img.shields.io/badge/Official-Microsoft_Business_Partner-00BCF2?style=flat-square&logo=microsoft&logoColor=white" alt="Official Microsoft Business Partner" />
-        </div>
-        <div class="btn-row">
-            <a href="https://opencollective.com/vane-guard" class="btn primary" target="_blank" rel="noopener">Support on Open Collective</a>
-            <a href="./support.html" class="btn secondary">View Sponsorship Tiers</a>
-            <a href="https://github.com/Vane-Enterprise/vane-enterprise.github.io" class="btn secondary" target="_blank" rel="noopener">GitHub Repository</a>
-            <a href="./home" class="btn secondary">Developer Home &amp; Apps</a>
-             <a href="./contact-us.html" class="btn secondary">Contact Us</a>
-        </div>
-    </header>
-
-    <div class="container">
-        <h2>Official IMLC Local Ambassador</h2>
-        <div class="card" style="border-left: 4px solid var(--accent-color);">
-            <h3>Official IMLC Local Ambassador</h3>
-            <p><strong>Profile:</strong> <a href="https://imlco.org/en/mhossain" target="_blank" rel="noopener">Md Abul Hossain</a></p>
-            <p><strong>Official Ambassador Email:</strong> <a href="mailto:mhossain@amb.imlco.org">Mr. Hossain</a></p>
-            <p>This recognition reflects personal leadership and public community engagement and should not be interpreted as a sponsor, fiscal host, or ownership affiliation.</p>
-        </div>
-
-        <!-- AdSense Display Unit -->
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5005820095625003"
-             crossorigin="anonymous"></script>
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-5005820095625003"
-             data-ad-slot="9478657851"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-
-        <h2>About Vane Enterprise</h2>
-        <p>Vane Enterprise builds deterministic AI architecture, enterprise governance frameworks, and public trust infrastructure designed to reduce hallucination risk, improve system transparency, and elevate responsible AI implementation across mission-critical operations.</p>
-        <div class="grid">
-            <div class="card">
-                <h3>🎯 Mission</h3>
-                <p>Create dependable, verifiable, and governance-aware AI infrastructure that improves trust, reliability, and operational security for enterprise environments.</p>
-            </div>
-            <div class="card">
-                <h3>🔒 Focus Areas</h3>
-                <p>Secure AI orchestration, deterministic architecture design, zero-trust implementation, governance-oriented advisory, and public technical verification.</p>
-            </div>
-            <div class="card">
-                <h3>🌍 Operating Model</h3>
-                <p>Transparent, open, governance-aware, and structured around public accountability, technical validation, and institutional-grade trust.</p>
-            </div>
-        </div>
-
-        <div class="value-prop">
-            <h3 style="margin-top:0; color:var(--accent-color);">Why Vane Enterprise Matters</h3>
-            <ul>
-                <li><span class="highlight">Deterministic Output Control:</span> Engineered to eliminate uncontrolled model drift and non-deterministic behavior.</li>
-                <li><span class="highlight">Enterprise Governance:</span> Built for compliance, audit trails, and institutional-grade operational standards.</li>
-                <li><span class="highlight">Transparent Architecture:</span> Full visibility into processing steps, evidence grounding, and output justification.</li>
-                <li><span class="highlight">Trusted Operations:</span> Positioned to support responsible AI deployment and technical risk management.</li>
-            </ul>
-        </div>
-
-        <h2>Fiscal Host & Community Support</h2>
-        <div class="card host-note">
-            <h3>VCS Academy (UK) — Open Collective Fiscal Host</h3>
-            <p>This project is supported through the approved Open Collective arrangement with <strong>VCS Academy (UK)</strong>, which has been approved as the fiscal host for <strong><a href="https://vane-enterprise.github.io">Vane Enterprise LLC</a></strong>.</p>
-            <p>Contributions received through the collective are held by VCS Academy (UK) under the approved fiscal host arrangement. This relationship is recorded as a fiscal host relationship and does not imply direct ownership, control, or sponsorship unless separately stated in writing.</p>
-            <div style="margin-top: 1.5rem;">
-                <a href="https://opencollective.com/vane-guard" class="btn primary" target="_blank" rel="noopener">Support on Open Collective</a>
-            </div>
-        </div>
-
-        <h2>Investment & Funding</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>💰 Community Support</h3>
-                <p>Support the project through <a href="https://opencollective.com/vane-guard" target="_blank" rel="noopener">Vane-Guard</a>. Recurring contributions help fund infrastructure, security validation, documentation, and ongoing operations.</p>
-            </div>
-            <div class="card">
-                <h3>🎯 Funding Priorities</h3>
-                <ul style="margin:0.5rem 0 0 1.25rem;">
-                    <li>Infrastructure and hosting</li>
-                    <li>Security review and testing</li>
-                    <li>Governance documentation</li>
-                    <li>Community education</li>
-                </ul>
-            </div>
-            <div class="card">
-                <h3>🤝 Partnership Model</h3>
-                <p>Corporate partnerships, strategic alignment, and advisory engagement available for organizations seeking deeper collaboration.</p>
-            </div>
-        </div>
-
-        <h2>Project Access</h2>
-        <div class="card">
-            <ul>
-                <li>Website: <a href="https://vane-enterprise.github.io">Vane Enterprise LLC</a></li>
-                <li>Open Collective: <a href="https://opencollective.com/vane-guard">Vane-Guard</a></li>
-                <li>GitHub: <a href="https://github.com/Vane-Enterprise">Vane-Enterprise</a></li>
-                <li>Repository: <a href="https://github.com/Vane-Enterprise/vane-enterprise.github.io">Organization GitHub Repo</a></li>
-                <li>IMLC Ambassador Profile: <a href="https://imlco.org/en/mhossain">Md Abul Hossain</a></li>
-            </ul>
-        </div>
-
-        <h2>Support This Project</h2>
-        <div class="card" style="text-align: center; border: 2px solid var(--accent-color);">
-            <h3 style="margin-top: 0;">Join the Community</h3>
-            <p>Support Vane Enterprise and help build an institutional-grade trust layer for responsible AI architecture and governance.</p>
-            <div class="btn-row" style="justify-content:center;">
-                <a href="https://opencollective.com/vane-guard" class="btn primary" target="_blank" rel="noopener">Open Collective</a>
-                <a href="./support.html" class="btn secondary">Sponsorship Tiers</a>
-            </div>
-        </div>
-
-        <h2>Marketplace Compliance & Verification</h2>
-        <div class="card" style="border-left: 4px solid var(--accent-color);">
-            <h3>🛡️ Security & Public Trust</h3>
-            <p>This web index serves as the official support landing gate for public validation, trust signaling, and operational transparency. The Vane-Guard Sovereign Orchestrator is positioned as a governance-aligned architecture framework intended to support responsible AI deployment and secure workflow design in enterprise contexts.</p>
-        <h2>Mobile Apps &amp; Developer Verification</h2>
-        <div class="card" style="border-left: 4px solid var(--accent-color);">
-            <h3>📱 Taru Cloud &amp; Support Kit (<code>com.tarusyndicate.cloudkit</code>)</h3>
-            <p>Official mobile utility providing live Firebase customer support chat, offline Cloud FinOps estimation, IPv4 CIDR subnet calculation, and developer tools under <strong>Taru Global Access / Vane Enterprise LLC</strong>.</p>
-            <ul>
-                <li><strong>Developer Hub:</strong> <a href="./home">vane-enterprise.github.io/home</a></li>
-                <li><strong>Google Developer Profile:</strong> <a href="https://g.dev/mdhossain" target="_blank" rel="noopener">https://g.dev/mdhossain</a></li>
-                <li><strong>App Support &amp; Help:</strong> <a href="./contact-us.html">contact-us.html</a> (<a href="mailto:mdah@taruglobalaccess.com">mdah@taruglobalaccess.com</a>)</li>
-                <li><strong>Privacy &amp; Ad Consent Policy:</strong> <a href="./privacy-policy.html">privacy-policy.html</a></li>
-                <li><strong>Authorized Ad Sellers:</strong> <a href="./app-ads.txt">app-ads.txt</a></li>
-            </ul>
-        </div>
-        </div>
+  <header class="site-header hero">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">Vane Enterprise</a>
+      <span class="badge">Enterprise Trust Layer</span>
+      <h1>Vane-Guard Sovereign Orchestrator</h1>
+      <p class="lead">Governance-aware AI architecture, secure orchestration, and practical output safeguards.</p>
+      <p class="hero-copy">Build more transparent and responsible AI systems with a focus on evidence, operational security, and accountable design.</p>
+      <nav class="btn-row" aria-label="Main navigation">
+        <a class="btn primary" href="https://opencollective.com/vane-guard" target="_blank" rel="noopener noreferrer">Support the project</a>
+        <a class="btn secondary" href="./support.html">Sponsorship &amp; Funding</a>
+        <a class="btn secondary" href="./home/">Developer Directory</a>
+        <a class="btn secondary" href="./contact-us.html">Contact Us</a>
+      </nav>
     </div>
-
-    <footer>
-        <p>&copy; 2026 Vane Enterprise LLC. Fiscal host relationship as approved through Open Collective with VCS Academy (UK).</p>
-        <p><a href="https://opencollective.com/vane-guard" target="_blank" rel="noopener">Open Collective: Vane-Guard</a> | <a href="https://github.com/Vane-Enterprise" target="_blank" rel="noopener">GitHub: Vane-Enterprise</a> | <a href="https://imlco.org/en/mhossain" target="_blank" rel="noopener">IMLC Ambassador</a> | <a href="./home">Developer Home</a> | <a href="./contact-us.html">Contact Us</a> | <a href="./privacy-policy.html">Privacy Policy</a></p>
-    </footer>
-
-    <!-- AdSense In-article Unit -->
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5005820095625003"
-         crossorigin="anonymous"></script>
-    <ins class="adsbygoogle"
-         style="display:block; text-align:center;"
-         data-ad-layout="in-article"
-         data-ad-format="fluid"
-         data-ad-client="ca-pub-5005820095625003"
-         data-ad-slot="4529497789"></ins>
-    <script>
-         (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-
+  </header>
+  <main class="container">
+    <section aria-labelledby="about-title">
+      <h2 id="about-title">About Vane Enterprise</h2>
+      <p>Vane Enterprise works on AI architecture, enterprise governance frameworks, and public technical resources intended to improve transparency, reliability, and operational security.</p>
+      <div class="grid">
+        <article class="card"><h3>Mission</h3><p>Create dependable, verifiable, governance-aware infrastructure for responsible AI use.</p></article>
+        <article class="card"><h3>Focus areas</h3><p>AI orchestration, evidence grounding, zero-trust design, governance, and public technical validation.</p></article>
+        <article class="card"><h3>Operating approach</h3><p>Emphasize open documentation, accountable communication, and practical technical review.</p></article>
+      </div>
+    </section>
+    <section aria-labelledby="project-title">
+      <h2 id="project-title">Project &amp; community</h2>
+      <div class="grid">
+        <article class="card"><h3>Vane-Guard</h3><p>Explore the project, participate, or contribute through the Vane-Guard Open Collective.</p><a class="text-link" href="https://opencollective.com/vane-guard" target="_blank" rel="noopener noreferrer">Open Collective →</a></article>
+        <article class="card"><h3>Fiscal-host disclosure</h3><p>The project uses an approved Open Collective fiscal-host arrangement with VCS Academy (UK). Contributions are handled according to the information published on the collective.</p><a class="text-link" href="./support.html">Contribution information →</a></article>
+        <article class="card"><h3>Public profile</h3><p>View the public IMLC profile and its stated scope.</p><a class="text-link" href="https://imlco.org/en/mhossain" target="_blank" rel="noopener noreferrer">View profile →</a></article>
+      </div>
+    </section>
+    <section aria-labelledby="apps-title">
+      <h2 id="apps-title">Mobile app &amp; developer resources</h2>
+      <div class="card">
+        <h3>Taru Cloud &amp; Support Kit</h3>
+        <p>The app (<code>com.tarusyndicate.cloudkit</code>) includes offline utility tools and an optional Live Support Chat feature.</p>
+        <ul class="link-list">
+          <li><a href="./contact-us.html">App support and account deletion requests</a></li>
+          <li><a href="./privacy-policy.html">Privacy policy and consent information</a></li>
+          <li><a href="https://g.dev/mdhossain" target="_blank" rel="noopener noreferrer">Google Developer Profile</a></li>
+          <li><a href="./app-ads.txt">Authorized app ad sellers</a></li>
+        </ul>
+      </div>
+    </section>
+    <section aria-labelledby="connect-title">
+      <h2 id="connect-title">Connect</h2>
+      <div class="card">
+        <p>For project collaboration, technical questions, or support requests, use the contact page.</p>
+        <div class="btn-row btn-row-left">
+          <a class="btn primary" href="./contact-us.html">Contact Vane Enterprise</a>
+          <a class="btn secondary" href="https://github.com/Vane-Enterprise/vane-enterprise.github.io" target="_blank" rel="noopener noreferrer">Website source on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p><strong>Vane Enterprise LLC</strong></p>
+    <p><a href="./home/">Developer Directory</a><span aria-hidden="true"> · </span><a href="./support.html">Support the project</a><span aria-hidden="true"> · </span><a href="./contact-us.html">Contact</a><span aria-hidden="true"> · </span><a href="./privacy-policy.html">Privacy</a></p>
+    <p class="muted">Open Collective fiscal-host arrangement with VCS Academy (UK), as described on the project support page.</p>
+  </footer>
 </body>
 </html>
